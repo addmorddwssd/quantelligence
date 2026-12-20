@@ -1,0 +1,89 @@
+{
+  "format": "Quantelligence Shield 1.0",
+  "net": "BTC",
+  "query": "DEMO-A",
+  "mode": "demo",
+  "queried": "2026-12-19T06:21:19.528Z",
+  "provider": null,
+  "tip": null,
+  "historyLimited": false,
+  "examined": 1,
+  "expected": {
+    "to": "DEMO-X",
+    "sats": 6000000
+  },
+  "txs": [
+    {
+      "id": "DEMO-A",
+      "confirmed": true,
+      "height": 101,
+      "time": "2025-01-11T12:15:00.000Z",
+      "inputs": [
+        {
+          "address": "DEMO-SOURCE",
+          "sats": 10000000
+        }
+      ],
+      "outputs": [
+        {
+          "address": "DEMO-X",
+          "sats": 6000000,
+          "next": {
+            "id": "DEMO-B",
+            "spent": true,
+            "vin": 0
+          }
+        },
+        {
+          "address": "DEMO-SOURCE",
+          "sats": 3999000,
+          "sameAddressAsInput": true
+        }
+      ],
+      "fee": 1000,
+      "from": [],
+      "matches": {
+        "destination": "DEMO-X",
+        "found": true,
+        "sats": 6000000,
+        "expected": 6000000,
+        "exact": true
+      }
+    },
+    {
+      "id": "DEMO-B",
+      "confirmed": true,
+      "height": 102,
+      "time": "2025-01-11T12:33:00.000Z",
+      "inputs": [
+        {
+          "txid": "DEMO-A",
+          "index": 0,
+          "address": "DEMO-X",
+          "sats": 6000000
+        }
+      ],
+      "outputs": [
+        {
+          "address": "DEMO-Z",
+          "sats": 5999000
+        }
+      ],
+      "fee": 1000,
+      "from": [
+        {
+          "txid": "DEMO-A",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "flags": [],
+  "checkedAddresses": [],
+  "pendingLookups": [],
+  "limits": "Fictional example created in a browser. An output may return change to a wallet. Who controls each address is unknown.",
+  "reported": "2026-12-19T06:21:19.529Z",
+  "interpretation": "An output address that also appears in an input may indicate change. The match cannot establish ownership or identify a third party. A different address does not rule out change.",
+  "scope": "Fictional data for demonstration only. This example cannot prove a payment."
+}

@@ -1,0 +1,17 @@
+.opening h1{max-width:none}.opening h1 em{display:inline}
+.opening p{max-width:76ch}.opening .action{white-space:nowrap}
+.flow{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.row b{white-space:nowrap}
+.record{display:flex;flex-direction:column;justify-content:center}
+.record .row:last-child b{color:var(--mint)}
+code{display:inline;white-space:normal}
+details{border-bottom:0;margin:0}details:last-child{margin-bottom:-6px}
+summary{padding:10px 0;min-height:44px}
+details p{max-width:88ch;margin:0 0 6px}
+a.action{text-align:center}.manual{margin:31px 0}
+.sources a{padding:3px 0}.sources span{margin-right:8px}
+@media(min-width:801px) and (max-width:984px){.opening h1{font-size:3.4vw}}
+@media(max-width:800px){.opening .action{justify-self:start;margin-top:3px}.manual{margin:24px 0}.steps{margin-bottom:14px}}
+@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr);gap:10px}.opening h1{font-size:clamp(28px,6.6vw,34px)}.opening .action{width:100%}.row{font-size:13px}.record{padding:11px 12px}.sources{gap:5px}}
+@media(max-width:370px){.row{gap:4px;font-size:12px}.row b{white-space:normal}.record{padding:10px}}
+@media print{.action,nav{display:none}.record,.manual,details{break-inside:avoid}.record .row:last-child b,code,summary{color:black}.sources{font-size:10pt}}

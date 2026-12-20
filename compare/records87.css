@@ -1,0 +1,33 @@
+#compare66 .comparison .next87 {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 5px 16px;
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  border-inline-start: 2px solid #78e7ef;
+  background: linear-gradient(100deg, #72dfef15, #8bdffc05);
+  color: #e2f4ff;
+  font: 500 15px/1.55 Manrope, Arial, sans-serif;
+}
+#compare66 .next87 strong {
+  color: #95f4ee;
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+#compare66 .next87 span { max-width: 77ch; }
+@media (max-width: 560px) {
+  #compare66 .comparison .next87 {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
+@media print {
+  #compare66 .comparison .next87, #compare66 .next87 strong {
+    background: none;
+    color: #111;
+    border-color: currentColor;
+  }
+}

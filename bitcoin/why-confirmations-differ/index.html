@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; connect-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Bitcoin explorers show different confirmation counts · Quantelligence AI</title>
+<meta name="description" content="Why does the same Bitcoin payment show six confirmations on one explorer and five on another? Compare block heights in a worked example and see what to check.">
+<meta name="theme-color" content="#061932"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://quantelligenceai.pages.dev/bitcoin/why-confirmations-differ/">
+<link rel="icon" href="../../mark79.png">
+<link rel="stylesheet" href="../../glass70.css" integrity="sha384-9/tYIFOUKf5vRWlq+rvr9LSjV2+Dw8IZhMSX5hSfyqENZTdQdqvnPdXOtyhtGmYJ"><link rel="stylesheet" href="../../security70.css" integrity="sha384-CtdX4xv9l9trGLmzpKZIBWB7SMyZ+ZY9QSswgyzBXXVEfmiAXY+lMdbB5pZI83rG">
+<link rel="stylesheet" href="../../layout71.css" integrity="sha384-7XnNm3LzG/lQ/Pn9NaygDFM57pTjgUn1R5wKymICzSIOxmTcfxbC9e3bLfT8UjDs">
+<script defer src="../../nav71.js" integrity="sha384-qxGvg+9pD1fDVAH23QsZmcuYWvW356VYRLQYN1HxhXF+bEBX6eK7Q66+0pVuJDsK"></script><link rel="stylesheet" href="../../design79.css" integrity="sha384-TLZv4n/4NxnlLdKkYJq1b4Wam04uIFA3b1Ot/l3VuUBHmD8EHHpbrYJZ2D2pFKx/"><link rel="stylesheet" href="../../directory79.css" integrity="sha384-jF+9jpxEUTBydSJcwhjszUr+rVieqfKh9EC/S836E1H96pmKG9yRqBm8+Koq8ish"><script defer src="../../toolbox79.js" integrity="sha384-6bfaTFJpA7iWtDTf0wtR+1HPR5PTNV73cemLv3zwKeW/R4+wDKE6K+I1DHyy/iKy"></script><link rel="stylesheet" href="../../release80.css" integrity="sha384-IcGbtg9fJ4uQMdzQ74leCYS/AXmml2OxlwA8GfHal89OYgAlfAyh+t88kHbLsHiJ"><link rel="stylesheet" href="../../learn84.css" integrity="sha384-E8eoH/XUy44HvUhvUH1ffguviCO7o6bM9MnalBMdxSh8zW61sOuxw3K1jxlv+aVG"><script defer src="../../learn84.js" integrity="sha384-xh0TTjSsczLQDTAgfC9xtRUADaQKTFnBgr0dGr76ImSIb210PwRKereMGEBrn98I"></script><meta property="og:type" content="article">
+<meta property="og:site_name" content="Quantelligence AI">
+<meta property="og:url" content="https://quantelligenceai.pages.dev/bitcoin/why-confirmations-differ/">
+<meta property="og:title" content="Why Bitcoin explorers show different confirmation counts · Quantelligence AI">
+<meta property="og:description" content="Why does the same Bitcoin payment show six confirmations on one explorer and five on another? Compare block heights in a worked example and see what to check.">
+<meta property="og:image" content="https://quantelligenceai.pages.dev/profile63.webp">
+<meta property="og:image:alt" content="Blue digital profile of Quantelligence AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Bitcoin explorers show different confirmation counts · Quantelligence AI">
+<meta name="twitter:description" content="Why does the same Bitcoin payment show six confirmations on one explorer and five on another? Compare block heights in a worked example and see what to check.">
+<meta name="twitter:image" content="https://quantelligenceai.pages.dev/profile63.webp">
+<link rel="stylesheet" href="../../studio85.css" integrity="sha384-10NQVeDFX5gPBMlf+gpnycOKbuBN7wMQvlajeN3rLHhRQi7AguHp4XGefRMQkW03">
+<link rel="stylesheet" href="../../privacy89.css" integrity="sha384-OZ0JJ4FxDVma0A/j4l2MEF7MvZnN1sIJEU7uT273fpkA+libxfrheehhctCMrkfp">
+<link rel="stylesheet" href="../../scale90.css" integrity="sha384-/n7ps5ZEdIu1kFnjvdZ3Su0KHZyg6J5M3beXw8c9LviL0IsFHzWX4SA4Stw5IG5w">
+<link rel="stylesheet" href="../../mirror.css" integrity="sha384-3fUAPAfEzu2nY5ZmsGOVNWegh45/x+4iCt1ANCAG47w7d22x1JGmjUwendZXtLzP"><meta name="robots" content="noindex"></head><body class="start58 center71" id="top"><aside class="backup95">Quantelligence · Backup v95 · Price feed and counters off. Explorer checks need internet. <a href="../../index.html">Tools</a> · <a href="https://quantelligenceai.pages.dev/">Primary site</a></aside><a class="skip67" href="#guide84">Skip to guide</a><header class="mast71"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../mark79.png" width="40" height="40" alt="">Quantelligence AI</a>
+<nav aria-label="Main"><details id="menu"><summary><span class="desk71">Tools</span><span class="mob71">Menu</span><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div>
+<a href="../../index.html#tools">All tools</a><a href="../../demo/index.html">Interactive demo</a><a href="../../bitcoin/confirmations/index.html">Check Bitcoin</a><a href="../../bitcoin/request/index.html">Check a payment link</a><a href="../../ethereum/index.html">Compare Ethereum</a><a href="../../solana/index.html">Compare Solana</a><a href="../../index.html#address-check">Check addresses</a>
+<a class="mob71" href="../../bitcoin/index.html">Bitcoin guide</a><a class="mob71" href="../../trust/index.html">Trust Center</a>
+<a href="../../lite/index.html">Quick access</a><a class="mob71" href="../../donate/index.html">Donate BTC</a><a href="../../index.html#privacy">Privacy controls</a>
+</div></details><a href="../../bitcoin/index.html">Bitcoin guide</a><a href="../../index.html#address-check">Addresses</a>
+<a href="../../trust/index.html" class="trustlink71" aria-label="Trust Center"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5V12c0 4 3.7 8.2 8.5 10 4.8-1.8 8.5-6 8.5-10V5.5ZM8.5 11.5l2.5 2.6 4.8-5.2"/></svg><span>Trust Center</span></a><a class="support" href="../../donate/index.html"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 5.7a5.35 5.35 0 0 0-7.5 0L12 6.4l-.7-.7a5.35 5.35 0 0 0-7.5 7.6L12 21l8.2-7.7a5.35 5.35 0 0 0 0-7.6Z"/></svg> Donate BTC</a></nav></div></header><main id="guide84" class="wrap">
+ <article>
+ <div class="explain84">
+  <div class="lead84">
+   <div class="over84">Bitcoin guide</div>
+   <h1>Why do Bitcoin explorers show <em>different confirmation counts?</em></h1>
+   <p>Two explorers can see the same payment and report different totals. One may have seen a newer block. First check whether both show the same transaction in the same block.</p>
+   <a class="read84" href="../../bitcoin/confirmations/index.html">Check a public transaction <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="lab84" id="lab84">
+   <div class="labline84"><span>Fictional example</span><strong id="diff84">1 block apart</strong></div>
+   <h2>Same payment, two views</h2>
+   <p>Both explorers place the transaction in block <b>850,000</b>. Each segment represents one block, starting with the payment block.</p>
+   <div class="lens84">
+    <div><b>Explorer A</b><span>6 confirmations</span></div>
+    <div class="rail84" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <small>Latest block 850,005</small>
+   </div>
+   <div class="lens84 second84">
+    <div><b>Explorer B</b><span id="count84">5 confirmations</span></div>
+    <div class="rail84" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <small id="tip84">Latest block 850,004</small>
+   </div>
+   <button id="advance84" type="button" aria-controls="diff84 count84 tip84 notice84" hidden>Let B catch up</button>
+   <p role="status" id="notice84">B has yet to show the last block seen by A.</p>
+  </div>
+ </div>
+ <div class="reading84">
+  <section><h2>How to count confirmations</h2>
+   <p>The block containing the transaction gives it its first confirmation. Each later block on that chain adds one. The latest block an explorer knows about is its <strong>tip</strong>.</p>
+   <div class="math84"><span>Tip height − payment block height + 1</span><code>850,005 − 850,000 + 1 = <b>6</b></code></div>
+   <p>This calculation assumes the transaction is in the active chain. A pending transaction has no confirmations. A missing result means the source has no answer for you yet.</p>
+  </section>
+  <section><h2>Which count should you rely on?</h2>
+   <ol class="steps84">
+    <li><div><h3>Check the transaction ID.</h3><p>Compare the full ID with the public transaction ID in your wallet. A similar beginning or ending can be misleading.</p></div></li>
+    <li><div><h3>Compare the block hashes.</h3><p>Two blocks can share a height. If their hashes differ, the explorers may be showing different chains. Wait and check again, or verify with your own fully synced node.</p></div></li>
+    <li><div><h3>Refresh both sources.</h3><p>If the payment block matches but the tips differ, avoid choosing the higher number. Wait for the sources to agree. Check the receiving address and amount separately in your wallet.</p></div></li>
+   </ol>
+  </section>
+  <section><h2>Try it without a wallet</h2>
+   <p>Open the example readings, compare the arithmetic and download a sample PDF. You can share the example with someone who is waiting for a payment.</p>
+   <a class="read84" href="../../demo/index.html?network=bitcoin&amp;scenario=lag">Open the two-explorer demo <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </section>
+  <div class="sources84">
+   <h2>What this check covers</h2>
+   <p>Quantelligence AI compares public responses from Blockstream and mempool.space after you agree to a lookup. It cannot certify settlement or replace a validating node. <a href="../../trust/index.html#data">See what each service receives</a>.</p>
+   <h3>Further reading</h3>
+   <a href="https://developer.bitcoin.org/reference/rpc/getblock.html" target="_blank" rel="noopener noreferrer">Bitcoin Core RPC · Block hash and confirmations <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+   <a href="https://developer.bitcoin.org/reference/rpc/getblockcount.html" target="_blank" rel="noopener noreferrer">Bitcoin Core RPC · Chain height <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+   <a href="https://help.blockstream.com/education/wallets/managing-and-acquiring-bitcoin/how-do-i-look-up-my-bitcoin-transaction" target="_blank" rel="noopener noreferrer">Blockstream · Look up a Bitcoin transaction <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+  </div>
+ </div>
+ </article>
+</main>
+<footer class="foot71"><div class="wrap"><div class="footlinks71">
+<div><a class="brand" href="../../index.html"><img src="../../mark79.png" width="40" height="40" alt="">Quantelligence AI</a><p>Check Bitcoin payments and compare transfer records on Ethereum and Solana.</p></div>
+<div><strong>Tools</strong><a href="../../index.html#bitcoin">Bitcoin</a><a href="../../ethereum/index.html">Ethereum</a><a href="../../solana/index.html">Solana</a><a href="../../index.html#address-check">Address check</a></div>
+<div><strong>Resources</strong><a href="../../demo/index.html">Interactive demo</a><a href="../../bitcoin/index.html">Bitcoin guide</a><a href="../../bitcoin/why-confirmations-differ/index.html">Explorer differences</a><a href="../../lite/index.html">Quick access</a></div>
+<div><strong>Quantelligence AI</strong><a href="../../trust/index.html">Trust Center</a><a href="../../trust/index.html#channels">Official links</a><a href="../../trust/index.html#safety">Safety checklist</a><a href="../../trust/index.html#about">About the project</a><a href="../../trust/index.html#updates">Release notes</a><a href="../../index.html#privacy">Privacy controls</a></div></div>
+<div class="fine71"><span>© 2026 Quantelligence AI</span><a href="#top">Back to top <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m6 6-6-6-6 6"/></svg></a></div></div></footer><dialog id="tools79" aria-labelledby="title79">
+<div class="cap79"><h2 id="title79">What do you have?</h2><button type="button" aria-label="Close tool selector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<div class="filters79" role="group" aria-label="Filter by network"><button type="button" aria-pressed="true" data-view="all">All</button><button type="button" aria-pressed="false" data-view="btc">Bitcoin</button><button type="button" aria-pressed="false" data-view="eth">Ethereum</button><button type="button" aria-pressed="false" data-view="sol">Solana</button></div>
+<div class="rows79"><a href="../../bitcoin/confirmations/index.html" data-modes="btc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V12c0 4 3.7 8.2 8.5 10 4.8-1.8 8.5-6 8.5-10V5.5Z"/><path d="m8 11 3 3 5-5"/></svg><span><b>A Bitcoin transaction ID</b><small>Check confirmations and payment details</small></span><em>Two explorers</em></a>
+<a href="../../bitcoin/request/index.html" data-modes="btc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 8 3-3a4.25 4.25 0 0 1 6 6l-3 3m-2 2-3 3a4.25 4.25 0 0 1-6-6l3-3m.5 5.5 7-7"/></svg><span><b>A Bitcoin payment link</b><small>Check the address and amount before paying</small></span><em>On device</em></a>
+<a href="../../bitcoin/flow/index.html" data-modes="btc"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M8 12h2c4 0 0-7 6-7m-6 7c4 0 0 7 6 7"/></svg><span><b>One Bitcoin file</b><small>Inspect inputs, outputs and fees</small></span><em>On device</em></a>
+<a href="../../bitcoin/trace/index.html" data-modes="btc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9h11a5 5 0 1 1 0 10h-4M7 6l-3 3 3 3M5 8V6"/><circle cx="7" cy="19" r="3"/><path d="M17 3h4"/></svg><span><b>Several Bitcoin files</b><small>Trace an output across transactions</small></span><em>On device</em></a>
+<a href="../../bitcoin/check/index.html" data-modes="btc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg><span><b>A raw Bitcoin transaction</b><small>Decode HEX and recalculate the ID</small></span><em>On device</em></a>
+<a href="../../bitcoin/index.html#btc-review" data-modes="btc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h10M3 18h6m6-1 2.5 2.5L22 14"/></svg><span><b>Two Bitcoin amounts</b><small>Compare BTC or satoshis</small></span><em>On device</em></a>
+<a href="../../ethereum/index.html" data-modes="eth"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ccd6ff" d="M12 0 4.7 12.2 12 16z"/><path fill="#839fff" d="M12 0v16l7.3-3.8z"/><path fill="#a5bbff" d="M4.7 13.8 12 24l7.3-10.2-7.3 4z"/><path fill="#657de8" d="M12 24l7.3-10.2-7.3 4z"/></svg><span><b>Two Ethereum records</b><small>Compare ETH transfers</small></span><em>On device</em></a>
+<a href="../../solana/index.html" data-modes="sol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#68f7c7" d="M5 3h18l-4 4H1z"/><path fill="#80c6ff" d="M1 10h18l4 4H5z"/><path fill="#b490ff" d="M5 17h18l-4 4H1z"/></svg><span><b>Two Solana records</b><small>Compare SOL transfers</small></span><em>On device</em></a>
+<a href="../../index.html#address-check" data-modes="btc eth sol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h6M7 12h10M7 16h6"/></svg><span><b>One or two addresses</b><small>Check the format or compare every character</small></span><em>On device</em></a>
+</div>
+<div class="small79">Use public data only. <a href="../../trust/index.html#data">Where your data goes <span aria-hidden="true">→</span></a></div>
+</dialog></body></html>

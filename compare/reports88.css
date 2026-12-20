@@ -1,0 +1,55 @@
+@media screen {
+  #compare66 .comparison .export80:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 8px 20px;
+    padding: 14px 0 0;
+  }
+  #compare66 .scope88 label {
+    display: grid;
+    grid-template-columns: 19px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    color: #eefaff;
+    font: 650 15px/1.45 Manrope, Arial, sans-serif;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+  body.work83 main #compare66 .scope88 input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    min-height: 19px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 3px;
+    box-shadow: none;
+    cursor: pointer;
+    accent-color: #81eced;
+    color-scheme: dark;
+  }
+  body.work83 main #compare66 .scope88 input[type="checkbox"]:focus-visible {
+    outline: 2px solid #8cebff;
+    outline-offset: 3px;
+  }
+  #compare66 .scope88 small {
+    display: block;
+    margin-inline-start: 29px;
+    color: #c9e2f5;
+    font: 500 14px/1.5 Manrope, Arial, sans-serif;
+  }
+  #compare66 .comparison .export80 [role="status"] { grid-column: 1 / -1; }
+  #compare66 .comparison .export80 [role="status"]:empty { display: none; }
+}
+@media screen and (max-width: 700px) {
+  #compare66 .comparison .export80:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #compare66 .comparison .export80 button { width: 100%; }
+  #compare66 .scope88 label { padding: 4px 0; }
+}
+@media screen{
+ #compare66 form .addressShortcut88{display:inline-flex;margin:0 0 8px;align-items:center;font:660 14px/1.5 Manrope,sans-serif;min-height:36px;color:#90f3ed}
+}
+@media print{.scope88,.addressShortcut88{display:none}}

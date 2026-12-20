@@ -1,0 +1,103 @@
+/* Desktop tools. Keep payment data, input text and hit areas at their original scale. */
+@media screen and (min-width:861px) {
+  body.work83 {
+    --seal-size:clamp(240px,27vw,400px);
+    --seal-alpha:.115;
+  }
+  body.work83>header,body.request87>header {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    height:auto;
+    min-height:68px;
+    padding-block:10px;
+  }
+  body.work83>header .brand,body.request87>header .brand {font-size:18px!important}
+  body.work83>header .brand img,body.request87>header .brand img {width:36px;height:36px}
+  body.work83 main>.intro,body.request87 main>.intro87 {
+    padding:clamp(22px,3.2vh,34px) 0 clamp(18px,2.7vh,26px);
+  }
+  body.work83 main>.intro h1,body.request87 main>.intro87 h1 {
+    font-size:clamp(29px,2.65vw,38px)!important;
+    line-height:1.13!important;
+    margin:9px 0 10px;
+  }
+  body.work83 main>.intro>p,body.request87 main>.intro87>p {
+    font-size:15px!important;
+    line-height:1.52!important;
+    max-width:72ch;
+  }
+  body.work83 main>.intro>.actions {margin-top:20px}
+  body.work83 main>.case {padding:clamp(19px,1.8vw,25px);margin:29px 0}
+  body.work83 main>.case .flow {margin:19px 0}
+  body.work83 main>.case .flow b {font-size:clamp(17px,1.35vw,20px)}
+  body.work83 main>.wide,body.work83 main>aside {padding-block:clamp(30px,3vw,40px)}
+  body.work83 main>.case h2,body.work83 main>.wide h2 {font-size:clamp(21px,1.75vw,23px)!important}
+  body.work83 main #btc-review label {font-size:16px}
+  body.work83 #work {gap:clamp(18px,1.8vw,26px)}
+  body.work83 #work .box {padding:clamp(18px,1.65vw,24px)}
+  body.work83 #work h2,body.request87 .desk87 h2 {font-size:clamp(20px,1.6vw,22px)!important}
+  body.work83 #work .state h2 {margin:10px 0 12px}
+  body.work83 #work .diagram {margin:18px 0}
+  body.work83 #work .entry>label:not(.consent),body.work83 #work .amount-line {margin:14px 0 6px}
+  body.work83 #work .entry label:not(.consent),body.work83 #work .box>label:not(.consent) {font-size:16px}
+  body.work83 #work .entry label[for="tx"] {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+  body.work83 #work .entry #safety {margin:10px 0}
+  body.work83 #work .entry .sampleInfo85 {margin:6px 0 9px!important}
+  body.work83 #work .entry .consent {margin-top:15px}
+  body.work83 #tool .picker {padding:16px 20px}
+  body.work83 #tool #welcome {padding:19px 20px;margin-top:18px}
+  body.work83 #tool #welcome svg {max-width:410px;margin-inline:auto}
+  body.request87 .panel87 {padding:18px 22px}
+  body.request87 .visual87 {margin:-18px -22px 18px}
+  body.request87 .visual87 svg {max-width:420px;margin-inline:auto}
+  body.request87 .input87 label {margin:12px 0 6px}
+  body.request87 .sub87 {margin-top:16px;padding-top:16px}
+  body.request87 .buttons87 {margin-top:16px}
+  body.request87 .desk87 #example87 {min-height:44px}
+  /* Use two aligned rows for the network selector and sample actions. */
+  body.work83 #compare66:not([hidden]) {
+    display:grid;
+    grid-template-columns:minmax(0,43fr) minmax(0,57fr);
+    gap:10px 24px;
+    align-items:center;
+  }
+  body.work83 #compare66>.row {width:auto;float:none;margin:0}
+  body.work83 #compare66>.hint {margin:0;max-width:52ch}
+  body.work83 #compare66>form {grid-column:1/-1;min-width:0}
+  body.work83 #compare66 form .addressShortcut88 {
+    float:left;
+    min-height:45px;
+    width:calc(43% - 10.32px);
+    margin:0 24px 12px 0;
+  }
+  body.work83 #compare66 .samplebar82 {margin:0 0 12px;flex-wrap:wrap}
+  body.work83 #compare66 .sampleExit85 {flex-wrap:wrap}
+  body.work83 #compare66 .sampleExit85>:not([hidden]) {margin-bottom:12px}
+  body.work83 #compare66 .records .box {padding:18px 21px 20px}
+  body.work83 #compare66 .records .box .recordHint85 {margin:2px 0 8px;padding-bottom:9px}
+  body.work83 #compare66 .records .box label {margin:10px 0 5px}
+  body.work83 #compare66 .comparison h2 {font-size:clamp(21px,1.8vw,24px)!important}
+}
+@media screen and (min-width:1024px) {
+  /* Occupy the spare column with the privacy disclosure on single-column tools. */
+  body.work83 main>.intro {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto 1fr;
+    align-items:start;
+  }
+  body.work83 main>.intro>* {grid-column:1}
+  body.work83 main>.intro>p+details.wallet-info {
+    grid-column:2;
+    grid-row:1/5;
+    margin:20px 0 0 24px;
+    max-width:min(35vw,390px);
+    justify-self:end;
+  }
+  body.work83 main>.intro>p+details.wallet-info>summary {display:flex;margin-inline-start:auto}
+}
+@media screen {
+ body.work83 main details>summary {min-height:28px}
+ body.work83 #work .entry label.consent {min-height:32px}
+}

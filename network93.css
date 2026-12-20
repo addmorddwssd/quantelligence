@@ -1,0 +1,30 @@
+/* Each path has its own form and a permanent link to the other network. */
+body.work83 .intro a.how93, .reading93 a {color:#8bf3e7;text-underline-offset:4px}
+body.work83 .intro a.how93 {display:inline-block}
+body.work83 #compare66>.boundary {grid-column:1/-1;max-width:none;line-height:1.55}
+body.work83 #compare66 .hint {color:#ccdef4}
+body.work83 main .reading93 {border-top:1px solid #86cee849;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(295px,1fr);align-items:center;gap:clamp(22px,4vw,48px);margin:26px 0 0;padding-top:26px}
+body.work83 .reading93 h2 {font-size:clamp(21px,2.1vw,25px)!important;letter-spacing:-.03em;line-height:1.22}
+body.work83 .reading93 p {color:#cde2f5;font-size:15px!important;line-height:1.6!important;margin-top:11px}
+body.work83 .reading93 .links93 {display:flex;flex-wrap:wrap;gap:0 24px;margin-top:13px;font-size:14px}
+body.work83 .reading93 a {display:inline-flex;align-items:center;gap:6px;min-height:42px}
+body.work83 .reading93 a:last-child {color:#b4d7f0}
+body.work83 .reading93 figure {margin:0;padding:clamp(14px,2.3vw,24px);border:1px solid #87c9eb52;border-radius:16px;background:#011d3d9c}
+body.work83 .reading93 figcaption {color:#9df6f0;font:600 16px/1.45 Space,Manrope,sans-serif;letter-spacing:-.015em;margin-bottom:12px}
+body.work83 .reading93 figure div {display:flex;align-items:center;justify-content:space-between;gap:10px;font:550 14px/1.9 Manrope,Arial,sans-serif;color:#cde2f5}
+body.work83 .reading93 figure code {color:#f2fbff;font:500 clamp(13px,1.35vw,17px)/1.6 ui-monospace,Consolas,monospace;white-space:nowrap;letter-spacing:0;padding:0;border:none;background:none}
+body.work83 .reading93 mark {padding:2px 3px;border-radius:4px;color:#0c2439;background:#92efe5}
+body.work83 .reading93 figure div+div mark {background:#ffe0a6}
+body.work83 .reading93 figure p {font-size:14px!important;padding-top:10px;border-top:1px solid #86cee849}
+body.work83 .reading93 strong {color:#f0fbff}
+@media (max-width:780px){
+ body.work83 main .reading93 {grid-template-columns:minmax(0,1fr);gap:14px}
+ body.work83 .reading93 figure code {font-size:clamp(13px,4.35vw,17px)}
+}
+@media (max-width:385px){
+ body.work83 #compare66 .samplebar82{flex-wrap:wrap}
+ body.work83 #compare66 .samplebar82 span{max-width:16ch}
+ body.work83 #compare66 nav a{padding-inline:3px}
+ body.work83 #compare66 .comparison dt{font-size:13px}
+}
+@media print{body.work83 main .reading93,.how93{display:none!important}}

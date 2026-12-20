@@ -1,0 +1,8 @@
+@media screen and (min-width:861px) {
+  body>header{min-height:68px;height:auto;padding-block:10px}
+  body>header .brand{font-size:18px!important}
+  body>header .brand img{width:36px;height:36px}
+  body main{padding-block:clamp(26px,4vh,42px)}
+  body main h1{margin-block:12px}
+  body main .card{padding:24px;gap:30px;margin-top:24px}
+}

@@ -1,0 +1,32 @@
+#compare66 nav{padding:3px;border-radius:12px;border:1px solid var(--edge);background:#031a3e99;display:inline-flex}
+#compare66 nav a{padding:10px 19px;border-radius:9px;color:var(--ink);font-weight:700;line-height:1.55}
+#compare66 nav a[aria-current]{background:var(--green);color:#082344}
+#compare66 .hint{font-size:14px!important;margin:15px 0}
+#compare66 .records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#compare66 .box{padding:clamp(17px,2.2vw,24px);border-radius:16px}
+#compare66 .records h2{color:var(--green);font-size:20px!important}
+#compare66 label{margin:15px 0 6px;font-size:16px}
+#compare66 input{min-width:0;max-width:100%;height:46px;border-radius:8px}
+#compare66 input::placeholder{color:#bbd1ea}
+#compare66 input[aria-invalid=true]{border-color:var(--gold)}
+#compare66 .problem,#compare66 .sample-note{font-size:14px!important;color:var(--gold);display:block}
+#compare66 .problem:not(:empty),#compare66 .sample-note{margin-top:7px}
+#compare66 .fine,#compare66 .boundary{max-width:100%;font-size:13px!important}
+#compare66 .boundary{margin-top:22px;max-width:86ch}
+#compare66 button{border-radius:8px}
+#compare66 button:not(.cta){background:#0b3e7666;border-color:#95bde191}
+#compare66 button:not(.cta):hover{background:#154c87}
+#compare66 .cta{color:#031d38}
+#compare66 .comparison{margin-top:19px;scroll-margin:20px}
+#compare66 .comparison dl{display:flex;flex-wrap:wrap;gap:12px 32px}
+#compare66 dd{margin:3px 0 0;color:var(--green);font-weight:700}
+#compare66 dd[data-diff]{color:var(--gold)}
+#compare66 .delta{overflow-wrap:anywhere;color:var(--ink)}
+#compare66 .delta:not(:empty){margin-bottom:10px}
+#compare66 .comparison p{max-width:90ch}
+footer{margin-top:32px}
+@media(max-width:860px){#compare66 .records{grid-template-columns:100%;gap:16px}}
+@media(max-width:510px){#compare66 .cta{flex-basis:100%}#compare66 .actions button{flex-grow:1}}
+@media print{#compare66 nav,#compare66 .records,#compare66 .actions,.hint,footer{display:none!important}}
+header{height:auto;min-height:78px;padding-block:12px}
+@media(max-width:540px){header{min-height:68px}}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; connect-src 'none'">
+<title>Stolen Bitcoin? How to report theft and check a trace | Quantelligence AI</title>
+<meta name="description" content="Find out what to do if your Bitcoin is stolen. Prepare an incident report, fingerprint evidence and check a Bitcoin tracing report against transaction files on your device.">
+<link rel="canonical" href="https://quantelligenceai.pages.dev/incident/">
+<meta name="theme-color" content="#06172e"><meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Quantelligence AI">
+<meta property="og:title" content="What to do if your Bitcoin is stolen">
+<meta property="og:description" content="Document a suspected theft and check the links in a Bitcoin trace. Files stay on your device.">
+<meta property="og:url" content="https://quantelligenceai.pages.dev/incident/"><meta property="og:image" content="https://quantelligenceai.pages.dev/profile63.webp">
+<link rel="icon" href="../mark79.png"><link rel="preload" href="../space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../incident91.css" integrity="sha384-SBlSPghxobtLXQ33g+lKNjaXebU47H2+0us675kB+T/+r5NvQ8112hqCPX2ZcSlU">
+<script defer src="../claims91.js" integrity="sha384-127j7F1n3V8xRj/nNGr3QIwc88+RSYkNH4tGZ+E02MkfCs4/A8Rf5pYGgQ2YHEsA"></script>
+<script defer src="../incident91.js" integrity="sha384-v/JOjLR84wIbT2c0/kbQJGB1HNJ99T+SIf2ZAddK2/9GYWwA/3SceV05V47dpaDf"></script>
+<script defer src="../evidence91.js" integrity="sha384-b66D419geqOsBj8GVQUyS5lBQVkzGjURDI+/IMJ9thplJRemfa7ZV2KV835+PEmv"></script>
+<link rel="stylesheet" href="../mirror.css" integrity="sha384-3fUAPAfEzu2nY5ZmsGOVNWegh45/x+4iCt1ANCAG47w7d22x1JGmjUwendZXtLzP"><meta name="robots" content="noindex"></head><body id="top"><aside class="backup95">Quantelligence · Backup v95 · Price feed and counters off. Explorer checks need internet. <a href="../index.html">Tools</a> · <a href="https://quantelligenceai.pages.dev/">Primary site</a></aside>
+<a class="skip" href="#main">Skip to incident tools</a>
+<header><div class="bar"><a class="brand" href="../index.html"><img src="../mark79.png" alt="" width="34" height="34">Quantelligence AI</a><nav aria-label="Main"><a href="../index.html#tools">All tools</a><a href="../bitcoin/trace/index.html">Trace Bitcoin</a><a href="../trust/index.html">Trust Center</a></nav></div></header>
+<main id="main">
+<div class="intro">
+<div><span class="over">Crypto Incident Center</span>
+<h1>What to do if your <em>Bitcoin is stolen</em></h1>
+<p>Contact your exchange or wallet provider through its official support channel. Report suspected theft to local authorities promptly, even if your records are incomplete.</p>
+<div class="case-actions91"><a class="action" href="#case">Prepare a report</a><a class="action secondary91" href="#verify">Check a Bitcoin trace</a></div>
+</div>
+<aside aria-label="First steps"><h2>Keep the original records</h2>
+<p>Save transaction IDs, receiving addresses, amounts, times with time zones, receipts and messages. Keep a separate copy before editing anything.</p>
+<a class="film91" href="https://youtu.be/KyWy1rR1Ypk" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4Z"/></svg>Watch the Bitcoin trace guide · 0:45 ↗</a>
+<a href="#report">Where to report a crypto scam →</a>
+<a href="#recovery">Check a recovery offer →</a></aside>
+</div>
+<div class="warning"><svg aria-hidden="true" width="21" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3 6v6q0 7 9 10 9-3 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg><span><b>Private by design.</b> These tools run on your device. No wallet connection, uploads or automatic reports. We cannot freeze or recover funds.</span></div>
+<section id="case" aria-labelledby="case-title91">
+<span class="over">01 &nbsp; / &nbsp; Incident record</span>
+<h2 id="case-title91">Prepare a Bitcoin incident report</h2>
+<p>Organize one reported payment for an exchange or investigator. This page does not file a complaint or contact anyone.</p>
+<p id="case-safety91" class="case-note91">Use public transaction IDs only. A private key can look like a TXID. Never enter keys or recovery phrases, or select wallet backups.</p>
+<noscript>Enable JavaScript to create a summary on this device.</noscript>
+<form id="case91" autocomplete="off" novalidate aria-labelledby="case-title91" hidden>
+<div class="case-grid91">
+<div class="case-field91"><label for="case-kind91">Reported issue</label><select id="case-kind91">
+<option value="unknown">Not yet classified</option><option value="access">Unrecognized transfer</option>
+<option value="scam">Suspected scam</option><option value="recipient">Unexpected recipient</option>
+<option value="missing">Payment not received</option></select></div>
+<div class="case-field91"><label for="case-source91">Source of payment details</label><select id="case-source91">
+<option value="unknown">Not specified</option><option value="receipt">Receipt or account history</option>
+<option value="explorer">Public block explorer</option><option value="claim">Third-party claim</option>
+<option value="memory">Personal recollection</option></select></div>
+<div class="case-field91 full91"><label for="case-tx91">Public Bitcoin TXID (optional)</label>
+<input id="case-tx91" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="64 hexadecimal characters" aria-describedby="case-safety91 case-error91"></div>
+<div class="case-field91"><label for="case-amount91">Payment in BTC (optional)</label>
+<input id="case-amount91" type="text" autocomplete="off" spellcheck="false" dir="ltr" inputmode="decimal" placeholder="0.00050000" aria-describedby="case-amount-hint91 case-error91"><small id="case-amount-hint91" class="case-note91">Use a decimal point or comma. Omit thousands separators.</small></div>
+<div class="case-field91"><label for="case-time91">Payment time in UTC (optional)</label>
+<input id="case-time91" type="text" autocomplete="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="YYYY-MM-DD HH:MM" aria-describedby="case-time-hint91 case-error91"><small id="case-time-hint91" class="case-note91">Enter the UTC date and time, or leave blank if uncertain.</small></div>
+</div>
+<details id="case-proofs91"><summary>Fingerprint evidence files (optional)</summary>
+<p id="case-file-hint91" class="case-note91">Choose up to 5 nonempty files, 10 MiB each and 30 MiB total. Files stay on this device. The summary includes sizes and SHA-256 fingerprints, omitting file names and contents.</p>
+<div class="case-field91"><label for="case-files91">Original records</label>
+<input id="case-files91" type="file" multiple autocomplete="off" aria-describedby="case-file-hint91 case-error91"></div>
+<ol id="case-list91" class="case-files91" hidden></ol>
+<div class="case-field91"><label for="case-hash91">Compare with a previous SHA-256 (optional)</label>
+<input id="case-hash91" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="64 hexadecimal characters" aria-describedby="case-hash-hint91 case-error91">
+<small id="case-hash-hint91" class="case-note91">Check whether any selected file matches an earlier fingerprint. A match cannot establish who created the file or when.</small></div>
+<button type="button" class="secondary91" id="case-remove91" hidden>Remove files and fingerprint</button></details>
+<p id="case-error91" role="alert" class="case-error91" hidden></p>
+<div class="case-actions91"><button type="submit" id="case-build91">Preview report</button>
+<button type="button" class="secondary91" id="case-clear91">Clear</button></div>
+<p class="case-note91" role="status" id="case-status91" hidden></p>
+<div id="case-output91" hidden>
+<h3 tabindex="-1" id="case-heading91">Review before sharing</h3>
+<p class="case-note91">Only send this summary through an official channel you have verified. Copies, downloads and printouts may remain on your device after clearing.</p>
+<pre id="case-preview91"></pre>
+<div class="case-actions91"><button type="button" id="case-save91">Download TXT</button>
+<button type="button" class="secondary91" id="case-copy91">Copy report</button>
+<button type="button" class="secondary91" id="case-print91">Print or save PDF</button></div>
+<p class="case-note91" role="status" id="case-feedback91" hidden></p></div>
+</form>
+
+</section>
+<section id="verify" aria-labelledby="trace-title">
+<span class="over">02 &nbsp; / &nbsp; Transaction links</span>
+<h2 id="trace-title">Check a Bitcoin tracing report</h2>
+<p>Does a report say one transaction spent a specific output of another? Check that claim against the underlying transaction records. An equal amount alone cannot establish the link.</p>
+<p><a href="../bitcoin/how-to-check-a-tracing-report/index.html">Try the exercise with two equal Bitcoin outputs →</a></p>
+<details><summary>Which records do I need?</summary>
+<p>Use full Esplora transaction JSON for the source and spending transactions, including previous output data. Keep each original file. PDF reports, screenshots and wallet backups cannot be used here. If you have only a public TXID, you can <a href="../bitcoin/confirmations/index.html">check Bitcoin confirmations</a> separately.</p>
+<p>The output number (vout) starts at zero. Each spending input refers to the previous TXID and output number together. Ask whoever supplied the trace for both IDs and that number. <a href="https://developer.bitcoin.org/reference/transactions.html" rel="noreferrer">Bitcoin transaction reference ↗</a></p>
+<p>Up to 48 transactions, 2 MiB per file, 8 MiB total. Up to 512 inputs and 512 outputs per transaction, 4,096 rows in all. Coinbase transactions are excluded.</p></details>
+<noscript>Enable JavaScript to check files on this device.</noscript>
+<form id="claim" autocomplete="off" novalidate hidden>
+<div class="case-field91"><label for="files">Original transaction files · JSON</label>
+<input id="files" type="file" accept=".json,application/json" multiple aria-describedby="file-status">
+<small id="file-status" role="status">Use only public transaction records. Never select keys or wallet backups.</small></div>
+<details id="links" hidden><summary id="link-title">View linked outputs</summary><p>Each row shows one recorded spend. A gap means there is no matching record here. Do not add successive transfers together as losses.</p><div id="map"></div>
+<div class="case-actions91" id="pages"><button class="secondary91" id="prev" type="button">Previous</button><span id="position"></span><button class="secondary91" id="next" type="button">Next</button></div></details>
+<div class="case-grid91"><div class="case-field91 full91"><label for="from">Source transaction ID</label><input id="from" type="text" list="txs" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Public TXID from the report"></div>
+<datalist id="txs"></datalist>
+<div class="case-field91"><label for="vout">Claimed output number (vout)</label><input id="vout" type="text" inputmode="numeric" placeholder="Starts at 0"></div>
+<div class="case-field91"><label for="to">Spending transaction ID</label><input id="to" type="text" list="txs" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Public TXID for the next step"></div></div>
+<small>Only use public TXIDs. Never paste a private key, even if it looks like a transaction ID.</small>
+<div class="case-actions91"><button type="submit" id="check">Check link</button><button type="button" class="secondary91" id="clear-trace">Clear trace</button></div>
+<div id="result" role="status" hidden><h3 id="verdict"></h3><p id="reason"></p></div>
+<details id="findings" hidden><summary>Review the finding before saving</summary><pre id="statement"></pre><button type="button" id="save">Download finding</button></details>
+</form>
+<p class="case-note91">Results describe only the supplied files. This tool cannot authenticate a record, identify a wallet owner, establish a theft or determine how a transaction’s inputs were divided among its outputs.</p>
+<p><a href="../bitcoin/trace/index.html">Trace Bitcoin transactions across multiple files →</a></p>
+</section>
+<section id="recovery" aria-labelledby="recovery-title">
+<span class="over">03 &nbsp; / &nbsp; Recovery offers</span><h2 id="recovery-title">How to spot crypto recovery scams</h2>
+<p>Has someone offered to recover stolen Bitcoin? Select any requests they made. No messages or contact details are needed.</p>
+<fieldset id="risks"><legend>What did they ask for?</legend>
+<label><input type="checkbox" autocomplete="off"> An advance fee, tax or deposit to release funds</label>
+<label><input type="checkbox" autocomplete="off"> A recovery phrase, private key or remote access</label>
+<label><input type="checkbox" autocomplete="off"> Payment based on guaranteed recovery or a claimed government connection</label>
+</fieldset><p id="offer" role="status">Verify any offer independently. An unchecked list does not establish that a service is safe.</p>
+<a href="https://www.ic3.gov/PSA/2023/PSA230811" rel="noreferrer">Read the FBI warning about recovery offers ↗</a></section>
+<section id="report" aria-labelledby="report-title">
+<span class="over">04 &nbsp; / &nbsp; Official channels</span>
+<h2 id="report-title">How to report stolen Bitcoin</h2>
+<p>Use your provider’s official app or website to report the transfer and request a case reference. Keep original files and provide only the information the receiving authority needs. A local summary does not submit a complaint.</p>
+<ul><li>United States · <a href="https://www.ic3.gov/CrimeInfo/Cryptocurrency" rel="noreferrer">FBI Internet Crime Complaint Center ↗</a></li>
+<li>England, Wales and Northern Ireland · <a href="https://www.reportfraud.police.uk/reporting-a-fraud/" rel="noreferrer">Report Fraud ↗</a></li><li>Elsewhere, contact your local police or national cybercrime reporting service.</li></ul>
+<h3>Can you trace stolen Bitcoin with just a TXID?</h3>
+<p>A transaction ID lets you look up a payment. To follow the next step you need to identify the relevant output and find a transaction spending it. A missing record here does not mean the coins have stayed put.</p>
+<p><a href="../bitcoin/index.html">Bitcoin payment guide</a> &nbsp;·&nbsp; <a href="../ethereum/index.html">Compare ETH records</a> &nbsp;·&nbsp; <a href="../solana/index.html">Compare SOL records</a></p>
+</section></main>
+<footer><span>© 2026 Quantelligence AI</span><a href="../trust/index.html#counts">Privacy</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
