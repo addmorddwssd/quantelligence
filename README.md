@@ -4,6 +4,8 @@ Quantelligence AI • Static backup for Bitcoin, Ethereum and Solana tools.
 
 ## Official links
 
+- [Official access and backup guide](https://addmorddwssd.github.io/quantelligence/access/)
+
 - [Main website](https://quantelligenceai.pages.dev/)
 - [Backup website on GitHub Pages](https://addmorddwssd.github.io/quantelligence/)
 - [Bitcoin confirmation checker on the backup website](https://addmorddwssd.github.io/quantelligence/bitcoin/confirmations/)
