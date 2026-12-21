@@ -11,10 +11,11 @@
   const typing=laptop && laptop.querySelector('.typing75');
   let sealVisible = false, screenVisible = false, laptopVisible = false;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)');
   const pause = 'Pause the animated background', play = 'Play the animated background';
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
   if (!ctx || !control) return;
-  let still = reduced.matches, present = true, started = false, previous = 0, tick = 0, raf = 0;
+  let still = reduced.matches || mobile.matches || Boolean(navigator.connection?.saveData), present = true, started = false, previous = 0, tick = 0, raf = 0;
   let scale = 1, total = 0, pointerX = 0, pointerY = 0, lookX = 0, lookY = 0;
   const tau = 2 * Math.PI, {sin, cos} = Math;
   let seed = 193;
@@ -264,7 +265,7 @@
       if(!still){optedIn=true;blocked=false}
       sync();
     });
-    const adjust=e=>{still=e.matches;sync()};
+    const adjust=e=>{still=e.matches || ((mobile.matches || Boolean(connection?.saveData)) && !optedIn);sync()};
     if(reduced.addEventListener)reduced.addEventListener('change',adjust);
     else reduced.addListener(adjust);
     document.addEventListener('visibilitychange',sync);
