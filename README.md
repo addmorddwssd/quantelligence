@@ -1,29 +1,21 @@
-# Quantelligence Q94 · CPU mining pilot
+# Quantelligence Q95 · Public CPU testnet
 
-**Experimental software. Test units have no economic value.** Each run starts a fresh, independent chain. There is no public mainnet, pool, exchange, persistent balance or conversion to a future coin. This pilot does not accept deposits or use existing wallets.
+**Online experimental network. No monetary value.** Anyone can try to append a test block to the same history. A single operator sequences submissions. This pilot has no token allocations, transfers, withdrawals, mainnet conversion, persistent wallet or ASIC support. The operator can stop or reset it. Availability depends on shared free hosting quotas.
 
-## Start in Windows
+[Download Q95 for Windows, Linux or macOS](https://github.com/addmorddwssd/quantelligence/archive/refs/heads/mining-q95.zip) · [Live history and current tip](https://cfouzxvxxnescntwyoeh.supabase.co/functions/v1/q95-testnet?start=0)
 
-Download the [pilot ZIP](https://github.com/addmorddwssd/quantelligence/archive/refs/heads/mining-q94.zip) and extract it. Use Python 3.10+ with the cryptography package. If the package is missing, install it in the same interpreter with `py -3 -m pip install cryptography`. Review the source and double-click **Q94.cmd**. No administrator account is required.
+## Start / Inicio
 
-The default mode uses one CPU process to mine six blocks locally, checks their links and proof of work, writes a JSON history under your home folder in Quantelligence-Q94 and stops. It opens no listener and uses no ASIC. Stop early with Ctrl+C. Keys exist only during the run. Keep history files private if you do not want to share test addresses and timestamps.
+Extract the ZIP. Use Python 3.10+ and cryptography installed in the same interpreter. On Windows, if needed, run `py -3 -m pip install cryptography`. Review the source. Double-click **Q95.cmd** to start a single CPU mining session. No administrator privileges, passwords or deposits required. Stop with Ctrl+C.
 
-## Command line
+En Windows extrae el ZIP y abre **Q95.cmd**. Cada ejecución intenta añadir un bloque de prueba y termina. Busca el mensaje ACEPTADO y el informe Q95 en Downloads. Si aparece SIN CONFIRMAR, comprueba el historial antes de repetir. No introduzcas claves ni envíes dinero.
 
-From the extracted folder, use Python 3 with cryptography installed. On Windows substitute `py -3` for `python3`.
+On Linux or macOS use `python3 -I -B miner.py`. Add `--check` to validate the history without mining. On Windows the check command is `py -3 -I -B miner.py --check`.
 
-| Command | Purpose |
-| --- | --- |
-| `python3 -I -B mine.py` | Mine a local session |
-| `python3 -I -B mine.py check PATH.json` | Check a six-block pilot history relative to its own genesis |
-| `python3 -I -B mine.py test` | Exercise both peers over loopback and reject modified history |
-| `python3 -I -B mine.py host` | Start one temporary session on a trusted private LAN |
-| `python3 -I -B mine.py join` | Join from a second computer using the private invitation |
+## Protocol
 
-The optional LAN prompts are in Spanish. The host chooses a private IPv4 address if prompted. Copy the full IP/code invitation privately to the second computer within five minutes. Never post it in issues. The session uses TCP 33990 and authenticates messages with the shared code. History is unencrypted. Do not expose the port to the internet. Use only with a trusted participant.
+The client validates the chain from a fixed genesis, uses one CPU process and submits at most six attempts with a two-minute mining budget plus network time. Every run creates a temporary Ed25519 key. Public keys, nonces, signatures, block hashes and acceptance times are public. The hosting provider can see network metadata. No secret keys are transmitted. No background service runs.
 
-Peers take turns mining three blocks each and exchange four signed test payments. Compare the final SHA256 on both machines. This is a scheduled exercise, not open competition or distributed consensus. Verification checks the submitted history internally and cannot establish that it belongs to a global chain.
+The coordinator accepts at most one block per height, with a 15-second minimum interval after the first block and a 10,000-block test limit. A signed ASCII message binds the network, height, parent, temporary public key and nonce. SHA-256 must start with five hexadecimal zeroes. The server verifies signatures and work. A database uniqueness constraint settles races. Independent checks detect invalid records but cannot prevent operator censorship or history replacement.
 
-## Español
-
-Extrae el ZIP y abre **Q94.cmd** para minar seis bloques de prueba en tu PC. Si falta la dependencia, consulta la instalación de arriba. Para dos equipos de confianza en la misma red, ejecuta el modo host en uno y join en el otro. Cada sesión empieza de cero. Las unidades no se pueden cobrar ni transferir fuera del ensayo. No envíes contraseñas, claves, invitaciones ni archivos de cartera.
+For review, index.ts is the public gateway and schema.sql defines storage. Only miner.py and the optional Windows launcher are needed to participate. Never run the database schema as part of mining.
