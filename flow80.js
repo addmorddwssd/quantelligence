@@ -2,6 +2,8 @@
    Labels from the file are untrusted. No account identification or settlement. */
 'use strict';
 (()=>{
+ // Exclude the historical example and the two records in Bitcoin-trace-exercise.json.
+ const exampleIds=new Set(['f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16','a'.repeat(64),'b'.repeat(64)]);
  const MAX=2100000000000000n, BYTES=2*1024*1024, ROWS=512, PAGE=8;
  const own=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -271,7 +273,7 @@
    let source;
    try{source=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{throw new Error('json')}
    const r=summary(parse(source));source=null;
-   if(mark===stamp){render(r);if(!r.demo&&r.id!=='f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16')try{window.qaiCount?.('btc-flow')}catch{}}
+   if(mark===stamp){render(r);if(!r.demo&&!exampleIds.has(r.id))try{window.qaiCount?.('btc-flow')}catch{}}
   }catch(err){
    if(mark!==stamp)return;
    clear();$('error').hidden=false;

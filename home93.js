@@ -44,6 +44,14 @@
 ];
  if(!group)return;
  const items=[...group.querySelectorAll('button')],go=find('open71');
+ const chains=['btc','eth','sol'];
+ // Keep generic links on the current document so a visit to / or /index.html
+ // never reloads the form. A dedicated Bitcoin link stays Bitcoin-specific.
+ const general=document.querySelectorAll('a[href$="#address-check"]');
+ function setLinks(key){
+  const hash=chains.includes(key)?'#address-'+key:'#address-check';
+  general.forEach(a=>a.setAttribute('href',hash));
+ }
  function select(index){
   const [title,line,text,action,url,mode]=options[index];
   items.forEach((v,i)=>v.setAttribute('aria-pressed',String(i===index)));
@@ -52,10 +60,22 @@
   find('subline71').textContent=line;
   go.querySelector('b').textContent=action;
   go.href=url;
-  find('before88').href='#address-'+['btc','eth','sol'][index];
+  find('before88').href='#address-'+chains[index];
+  setLinks(chains[index]);
   find('description71').textContent=text;
  }
  items.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+ // The example on the home page also listens to these buttons.
+ function followAddress(){
+  const index=chains.findIndex(key=>location.hash==='#address-'+key);
+  if(index<0)return;
+  if(items[index].getAttribute('aria-pressed')!=='true')items[index].click();
+  else setLinks(chains[index]);
+ }
+ setLinks('btc');
+ find('chain88')?.addEventListener('change',event=>setLinks(event.target.value));
+ document.addEventListener('DOMContentLoaded',followAddress,{once:true});
+ window.addEventListener('hashchange',followAddress);
  group.hidden=false;
 })();
 

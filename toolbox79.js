@@ -14,7 +14,7 @@
    panel.querySelector('.rows79').scrollTop = 0;
  }
  for (const btn of selectors) btn.addEventListener('click',()=>view(btn.dataset.view));
- const launchers = document.querySelectorAll('a[href="#tools"],a[href="/#tools"]');
+ const launchers = document.querySelectorAll('a[href="#tools"],a[href$="index.html#tools"]');
  for (const link of launchers) {
    link.setAttribute('aria-haspopup','dialog');
    link.setAttribute('aria-controls',panel.id);

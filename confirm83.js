@@ -161,6 +161,13 @@ function render(snap){
   div(output,'h2',title,'headline');
   div(output,'p',why[c.state]);
  }
+ if(c.state==='unavailable'){
+  const help=div(output,'p','','fine');
+  const link=div(help,'a','Decode raw HEX locally →');
+  link.href='../check/index.html';
+  link.rel='noreferrer';
+  help.append(' With a TXID and raw HEX you can check outputs. HEX alone cannot show confirmations.');
+ }
  div(output,'p','Device check · '+utc(c.checked_utc),'clock');
  const receipt=div(output,'div','','receipt');
  showComparison(receipt,comparison);

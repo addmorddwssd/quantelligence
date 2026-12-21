@@ -225,7 +225,7 @@
        }else td.textContent=pair;
      }
    });
-   doc('open80').href=mode==='address'?'/#address-check':link;
+   doc('open80').href=mode==='address'?new URL('index.html#address-'+networks[net].ticker.toLowerCase(),base95).href:link;
    doc('open80').textContent=mode==='address'?'Compare addresses':tool;
    doc('pdfnote80').textContent='';
  }
