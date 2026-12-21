@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://quantelligenceai.pages.dev/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/request/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/flow/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/trace/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/check/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/confirmations/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/ethereum/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/solana/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/compare/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/trust/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/demo/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/incident/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/why-confirmations-differ/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/bitcoin/how-to-check-a-tracing-report/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/ethereum/how-to-check-an-eth-transfer/</loc></url>
+  <url><loc>https://quantelligenceai.pages.dev/solana/how-to-check-a-sol-transfer/</loc></url>
 </urlset>
